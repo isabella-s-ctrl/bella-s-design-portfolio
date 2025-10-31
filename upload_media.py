@@ -20,11 +20,12 @@ def upload_file_to_supabase(file_path, bucket_name, file_name):
         
         headers = {
             "Authorization": f"Bearer {SUPABASE_ANON_KEY}",
-            "Content-Type": get_content_type(file_path)
+            "Content-Type": get_content_type(file_path),
+            "x-upsert": "true"
         }
         
         with open(file_path, 'rb') as f:
-            response = requests.post(url, headers=headers, data=f)
+            response = requests.post(url, headers=headers, params={"upsert": "true"}, data=f)
         
         if response.status_code in [200, 201]:
             print(f"✅ Uploaded: {file_name}")
