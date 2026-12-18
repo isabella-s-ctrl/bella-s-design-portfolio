@@ -8,7 +8,7 @@
     
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌀</text></svg>">
-    <link rel="stylesheet" href="../css/style.css?v=5.5">
+    <link rel="stylesheet" href="/css/style.css?v=7.4">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate, max-age=0">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
@@ -29,12 +29,12 @@
     <nav class="navbar">
         <div class="container">
             <div class="nav-brand">
-                <a href="../index.html">isabella sill</a>
+                <a href="/">isabella sill</a>
             </div>
             <ul class="nav-menu">
-                <li><a href="../index.html" class="nav-link">projects</a></li>
-                <li><a href="../fun-stuff.html" class="nav-link">fun stuff</a></li>
-                <li><a href="../about.html" class="nav-link">about me</a></li>
+                <li><a href="/" class="nav-link">projects</a></li>
+                <li><a href="/fun-stuff/" class="nav-link">fun stuff</a></li>
+                <li><a href="/about/" class="nav-link">about me</a></li>
             </ul>
         </div>
     </nav>
@@ -44,7 +44,7 @@
         <div class="container">
             <div class="project-header-grid">
                 <div class="project-intro">
-                    <a href="../index.html" class="back-link">⟵ back to projects</a>
+                    <a href="/" class="back-link">⟵ back to projects</a>
                     <h1 class="project-title">PianoProse</h1>
                     <p class="project-subtitle">An accessible text-entry technique inspired by the piano layout & designed to help people with motor impairments type more comfortably.</p>
                     <div class="project-meta">
@@ -56,7 +56,7 @@
                 <div class="project-intro-video">
                     <div class="video-of-use video-of-use--header">
                         <video autoplay muted playsinline loop preload="auto">
-                            <source src="../videos/video-of-use.mp4" type="video/mp4">
+                            <source src="/videos/video-of-use.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
                         <p class="image-caption">Solution Demo</p>
@@ -181,28 +181,28 @@
                     <h3>Punctuation, Space & Backspace</h3>
                     <p>The principle of proximity organized the important keys. Space and backspace went on the far left since they're used so frequently (Space accounts for over 10% of all keystrokes!) Commas and periods, the most common punctuation marks, were placed centrally for easy access.</p>
                     
-                    <div style="display: grid; grid-template-columns: 1fr minmax(300px, 400px); gap: 40px; align-items: center; margin: 30px 0;">
-                        <div style="grid-column: 1; padding: 20px 0;">
+                    <div class="design-pair">
+                        <div style="padding: 20px 0;">
                             <h3 style="text-align: left; margin-bottom: 20px;">Shift & Caps Lock</h3>
                             <p style="text-align: left !important; margin-bottom: 16px; max-width: none; font-weight: 400 !important; font-size: 1rem !important; margin-left: 0 !important; padding-left: 0 !important;">A one-handed Shift chord was designed using 3 spaced white keys. This reduces strain by avoiding unnecessary hand movement. To activate, press the thumb, middle, and pinky fingers simultaneously.</p>
                             <p style="text-align: left; margin-bottom: 16px; max-width: none;">For Caps Lock, we used the same chord pattern but required both hands since it's used less frequently. This kept our gesture design consistent and predictable.</p>
                         </div>
-                        <div class="shift-image" style="grid-column: 2; width: 100%;">
+                        <div class="shift-image" style="width: 100%;">
                             <img src="https://rsmpxzzhelgzhkmungmd.supabase.co/storage/v1/object/public/portfolio-images/images/shift.jpg" alt="Shift and Caps Lock chord patterns demonstration on piano keys" loading="lazy" class="optimized-image">
                             <p class="image-caption" style="font-size: 0.9rem !important; font-weight: 500 !important;">Shift and Caps Lock design</p>
                         </div>
                     </div>
                     
                     <h3>Feedback Design</h3>
-                    <div style="display: grid; grid-template-columns: minmax(300px, 400px) 1fr; gap: 40px; align-items: center; margin: 30px 0;">
-                        <div class="video-container" style="grid-column: 1; position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden;">
-                            <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" src="https://www.youtube.com/embed/RKtpC0aGvaY?start=8&rel=0&modestbranding=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <div class="design-pair">
+                        <div class="video-container">
+                            <iframe title="PianoProse typing demonstration" src="https://www.youtube.com/embed/RKtpC0aGvaY?start=8&rel=0&modestbranding=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                             <p class="image-caption">What typing sounds like on a piano keyboard</p>
                             <p style="text-align: center; margin-top: 10px; font-size: 0.9rem; color: #666;">
                                 <a href="https://www.youtube.com/watch?v=RKtpC0aGvaY&t=8s" target="_blank" style="color: #5B9BD5;">Watch on YouTube if video doesn't load</a>
                             </p>
                         </div>
-                        <div style="grid-column: 2; flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start;">
+                        <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start;">
                             <p style="text-align: left !important; margin-bottom: 16px; max-width: none; font-weight: 400 !important; font-size: 1.1rem !important; color: #555 !important; margin-left: 0 !important; padding-left: 0 !important;"><strong>Audio:</strong> We decided to disable keyboard sounds to avoid distracting discordant notes during typing.</p>
                             <p style="text-align: left !important; margin-bottom: 16px; max-width: none; font-weight: 400 !important; font-size: 1.1rem !important; color: #555 !important; margin-left: 0 !important; padding-left: 0 !important;"><strong>Visual:</strong> We considered adding predictive lighting to guide users to the right keys, but we kept it simple with clear labels due to time constraints.</p>
                             <p style="text-align: left !important; margin-bottom: 16px; max-width: none; font-weight: 400 !important; font-size: 1.1rem !important; color: #555 !important; margin-left: 0 !important; padding-left: 0 !important;"><strong>Haptic:</strong> The piano keys themselves provide excellent tactile feedback, which research shows improves typing speed and accuracy. This natural feedback helps users understand how the system works.</p>
@@ -239,7 +239,7 @@
                     
                     <div class="video-of-use">
                         <video autoplay muted playsinline loop preload="auto">
-                            <source src="../videos/video-of-use.mp4" type="video/mp4">
+                            <source src="/videos/video-of-use.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
                         <p class="image-caption">Solution Demo</p>
@@ -337,7 +337,7 @@
             <section class="project-section">
                 <div class="next-project">
                     <h2>next project</h2>
-                    <a href="project2.html" class="next-project-link">
+                    <a href="/projects/second-service/" class="next-project-link">
                         <div class="next-project-preview">
                             <img src="https://rsmpxzzhelgzhkmungmd.supabase.co/storage/v1/object/public/portfolio-images/images/project2.jpg" alt="Second Service Instagram Branding" loading="lazy" class="optimized-image">
                             <div class="next-project-info">
@@ -358,6 +358,6 @@
         </div>
     </footer>
 
-    <script src="../js/script.js?v=2.7"></script>
+    <script src="/js/script.js?v=2.7"></script>
 </body>
 </html> 

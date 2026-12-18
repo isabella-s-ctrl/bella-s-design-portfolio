@@ -243,19 +243,20 @@ document.addEventListener('DOMContentLoaded', function() {
         revealEls.forEach(el => el.classList.add('revealed'));
     }
 
-    // Floating Images Animation for Impact Section
-    const impactSection = document.querySelector('.impact-section');
-    if (impactSection && 'IntersectionObserver' in window) {
-        const impactObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('animate');
-                    impactObserver.unobserve(entry.target);
-                }
-            });
-        }, { root: null, threshold: 0.3 });
-
-        impactObserver.observe(impactSection);
+    // Launch each fact independently so stacked facts wait until they are in view.
+    const popTargets = document.querySelectorAll('.impact-section, .bella-facts dl > div');
+    if (popTargets.length && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+            for (const entry of entries) {
+                const fact = entry.target.closest('.bella-facts');
+                if (!entry.isIntersecting || (fact && entry.intersectionRatio < 0.3)) continue;
+                entry.target.classList.add('animate');
+                observer.unobserve(entry.target);
+            }
+        }, { threshold: 0.3 });
+        popTargets.forEach(target => observer.observe(target));
+    } else {
+        popTargets.forEach(target => target.classList.add('animate'));
     }
 }); 
 // Lazy loading for optimized images (robust)

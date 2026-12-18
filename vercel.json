@@ -1,0 +1,40 @@
+{
+  "buildCommand": "node scripts/build-public.mjs",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "headers": [
+    {
+      "source": "/api/boundary-unlock",
+      "headers": [
+        { "key": "Cache-Control", "value": "private, no-store, max-age=0" },
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
+      ]
+    },
+    {
+      "source": "/api/boundary-content",
+      "headers": [
+        { "key": "Cache-Control", "value": "private, no-store, max-age=0" },
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
+      ]
+    },
+    {
+      "source": "/api/boundary-media",
+      "headers": [
+        { "key": "Cache-Control", "value": "private, no-store, max-age=0" },
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
+      ]
+    }
+  ],
+  "rewrites": [
+    { "source": "/protected-media/:path*", "destination": "/api/blocked" },
+    { "source": "/api/_lib/:path*", "destination": "/api/blocked" }
+  ],
+  "functions": {
+    "api/boundary-content.js": {
+      "includeFiles": "api/_lib/**"
+    },
+    "api/boundary-media.js": {
+      "includeFiles": "protected-media/**"
+    }
+  }
+}

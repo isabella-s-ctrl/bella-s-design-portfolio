@@ -1,0 +1,25 @@
+.DS_Store
+.env
+.env.local
+.env*.local
+protected-media/*
+!protected-media/.gitkeep
+node_modules
+.vercel
+
+/dist/
+# Keep the case study source out of public Git history.
+/api/_lib/boundary-case-study.html
+
+.env.*
+!.env.example
+*.pem
+*.key
+.playwright-mcp/
+api/_lib/boundary-case-study*
+.vercel-preview/
+
+/BOUNDARY.md
+
+# Retired Boundary intro image, kept locally for future use.
+/project-images/boundary/preview.jpg

@@ -19,7 +19,7 @@
     <meta http-equiv="Last-Modified" content="0">
     
     <!-- CSS -->
-    <link rel="stylesheet" href="css/style.css?v=2.1">
+    <link rel="stylesheet" href="css/style.css?v=7.4">
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -68,36 +68,21 @@
             </div>
             <ul class="nav-menu">
                 <li><a href="#projects" class="nav-link active">projects</a></li>
-                <li><a href="fun-stuff.html" class="nav-link">fun stuff</a></li>
-                <li><a href="about.html" class="nav-link">about me</a></li>
+                <li><a href="fun-stuff/" class="nav-link">fun stuff</a></li>
+                <li><a href="about/" class="nav-link">about me</a></li>
             </ul>
         </div>
     </nav>
 
     <!-- Hero Section -->
     <header id="home" class="hero">
-                            <div class="hero-text">
-                        <div class="top-line">
-                            <span class="line line-1">
-                                <span class="word word-1">hi!</span>
-                                <span class="word word-2">i'm</span>
-                                <span class="word word-3">isabella</span>
-                            </span>
-                        </div>
-                        <div class="line line-3">
-                            <span class="word word-4">&</span>
-                            <span class="word word-5">i'm</span>
-                            <span class="word word-6">all</span>
-                            <span class="word word-7">about</span>
-                            <span class="word word-8">human-centered</span>
-                            <span class="word word-9">design</span>
-                        </div>
-                        <div class="scroll-hint">
-                            <span class="scroll-text">scroll to see more</span>
-                            <span class="scroll-arrow">↓</span>
-                        </div>
-                    </div>
-        
+        <div class="top-line">
+            <span class="line line-1">
+                <span class="word word-1">hi!</span>
+                <span class="word word-2">i'm</span>
+                <span class="word word-3">isabella</span>
+            </span>
+        </div>
         <div class="hero-photo">
             <img src="https://rsmpxzzhelgzhkmungmd.supabase.co/storage/v1/object/public/portfolio-images/images/bella-photo.jpg" alt="Isabella" class="profile-photo rotate-90-fix">
             
@@ -176,6 +161,18 @@
                 </svg>
             </div>
         </div>
+        <div class="line line-3">
+            <span class="word word-4">&</span>
+            <span class="word word-5">i'm</span>
+            <span class="word word-6">all</span>
+            <span class="word word-7">about</span>
+            <span class="word word-8">human-centered</span>
+            <span class="word word-9">design</span>
+        </div>
+        <a class="scroll-hint" href="#projects">
+            <span class="scroll-text">scroll to see more</span>
+            <span class="scroll-arrow" aria-hidden="true">↓</span>
+        </a>
     </header>
 
     <!-- Projects Section -->
@@ -183,7 +180,30 @@
         <div class="container">
             <h2 class="section-title reveal-on-scroll">some of my projects</h2>
             <div class="projects-grid reveal-on-scroll">
-                <a href="projects/project1.html" class="project-card">
+                <a href="projects/boundary/index.html" class="project-card boundary-card">
+                    <div class="project-image">
+                        <img src="/project-images/boundary/logo.jpg" width="1200" height="675"
+                             data-slot="homepage-thumbnail" alt="HashiCorp Boundary logo">
+                    </div>
+                    <div class="project-content">
+                        <h3>
+                            Target Connection Redesign&nbsp;<span class="project-lock" title="Password protected" aria-label="Password protected">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </span>
+                        </h3>
+                        <p>A redesign of the target connection experience within the HashiCorp Boundary desktop app</p>
+                        <div class="project-tags">
+                            <span class="tag">UX Research</span>
+                            <span class="tag">Product Design</span>
+                            <span class="tag">IAM</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="projects/pianoprose/index.html" class="project-card">
                     <div class="project-image">
                         <picture>
                 <source srcset="https://rsmpxzzhelgzhkmungmd.supabase.co/storage/v1/object/public/portfolio-images/images/tech-spec.webp" type="image/webp">
@@ -200,7 +220,7 @@
                     </div>
                 </a>
                 
-                <a href="projects/project2.html" class="project-card">
+                <a href="projects/second-service/index.html" class="project-card">
                     <div class="project-image">
                         <picture>
                 <source srcset="https://rsmpxzzhelgzhkmungmd.supabase.co/storage/v1/object/public/portfolio-images/images/project2.webp" type="image/webp">
@@ -217,7 +237,7 @@
                     </div>
                 </a>
                 
-                <a href="projects/project3.html" class="project-card">
+                <a href="projects/plaid-pickup/index.html" class="project-card">
                     <div class="project-image">
                         <picture>
                 <source srcset="https://rsmpxzzhelgzhkmungmd.supabase.co/storage/v1/object/public/portfolio-images/project-images/main.webp" type="image/webp">
