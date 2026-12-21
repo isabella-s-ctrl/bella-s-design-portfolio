@@ -15,6 +15,9 @@
 
     function lock() {
         closeLightbox();
+        root.querySelector('.clip-slot')?.cleanup?.();
+        root.querySelector('.clip-dialog[open]')?.close();
+        root.querySelectorAll('video').forEach(video => video.pause());
         root.replaceChildren();
         root.hidden = true;
         root.classList.remove('is-revealed');
@@ -50,6 +53,7 @@
         });
         initReveals(root);
         initLightbox(root);
+        initClip(root);
         initImages(root);
         document.dispatchEvent(new Event('boundary:unlocked'));
     }
@@ -96,6 +100,51 @@
             img.addEventListener('error', markLoaded, { once: true });
             if (img.complete && img.naturalWidth > 0) markLoaded();
         });
+    }
+
+    function initClip(scope) {
+        const slot = scope.querySelector('.clip-slot');
+        if (!slot) return;
+        const player = slot.querySelector('.clip-player');
+        const video = player.querySelector('video');
+        const toggle = player.querySelector('.clip-toggle');
+        const expand = player.querySelector('.clip-expand');
+        const dialog = scope.querySelector('.clip-dialog');
+        const motion = matchMedia('(prefers-reduced-motion: reduce)');
+        const play = () => video.play().catch(sync);
+        function sync() {
+            toggle.textContent = video.paused ? 'Play' : 'Pause';
+        }
+        function applyMotion() {
+            video.autoplay = !motion.matches;
+            if (motion.matches) video.pause();
+            else play();
+        }
+        video.addEventListener('play', sync);
+        video.addEventListener('pause', sync);
+        toggle.addEventListener('click', () => video.paused ? play() : video.pause());
+        // Keep the same media element and playback position in both views.
+        function movePlayer(parent) {
+            const playing = !video.paused;
+            parent.append(player);
+            if (playing) play();
+        }
+        expand.addEventListener('click', () => {
+            dialog.showModal();
+            movePlayer(dialog);
+        });
+        dialog.querySelector('button').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', event => {
+            if (event.target === dialog) dialog.close();
+        });
+        dialog.addEventListener('close', () => {
+            if (!slot.isConnected) return;
+            movePlayer(slot);
+            expand.focus({ preventScroll: true });
+        });
+        motion.addEventListener('change', applyMotion);
+        slot.cleanup = () => motion.removeEventListener('change', applyMotion);
+        applyMotion();
     }
 
     function initLightbox(scope) {

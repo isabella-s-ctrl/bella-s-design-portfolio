@@ -46,7 +46,8 @@ module.exports = function handler(req, res) {
     }
 
     const filePath = path.join(MEDIA_DIR, base);
-    if (!fs.lstatSync(filePath, { throwIfNoEntry: false })?.isFile()) {
+    const stat = fs.lstatSync(filePath, { throwIfNoEntry: false });
+    if (!stat?.isFile()) {
         res.statusCode = 404;
         res.end('Not found');
         return;
@@ -55,5 +56,25 @@ module.exports = function handler(req, res) {
     res.statusCode = 200;
     res.setHeader('Content-Type', TYPES[ext] || 'application/octet-stream');
     res.setHeader('Content-Security-Policy', "sandbox; default-src 'none'");
-    fs.createReadStream(filePath).on('error', () => res.destroy()).pipe(res);
+    let range;
+    if (TYPES[ext].startsWith('video/')) {
+        const { size } = stat;
+        res.setHeader('Accept-Ranges', 'bytes');
+        const match = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+        if (match && (match[1] || match[2])) {
+            const start = match[1] ? Number(match[1]) : Math.max(0, size - Number(match[2]));
+            const end = match[1] && match[2] ? Math.min(Number(match[2]), size - 1) : size - 1;
+            if (start > end) {
+                res.statusCode = 416;
+                res.setHeader('Content-Range', 'bytes */' + size);
+                res.end();
+                return;
+            }
+            range = { start, end };
+            res.statusCode = 206;
+            res.setHeader('Content-Range', `bytes ${start}-${end}/${size}`);
+        }
+        res.setHeader('Content-Length', range ? range.end - range.start + 1 : size);
+    }
+    fs.createReadStream(filePath, range).on('error', () => res.destroy()).pipe(res);
 };

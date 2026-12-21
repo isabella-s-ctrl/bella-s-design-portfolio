@@ -19,7 +19,7 @@
     <meta http-equiv="Last-Modified" content="0">
     
     <!-- CSS -->
-    <link rel="stylesheet" href="/css/style.css?v=7.6">
+    <link rel="stylesheet" href="/css/style.css?v=7.8">
     
     <!-- Disable caching for this page -->
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -35,7 +35,13 @@
     <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
     
     <!-- Vercel Speed Insights -->
-    <script defer src="https://cdn.vercel-insights.com/v1/speed-insights.js"></script>
+    <script>
+        if (location.hostname === 'isabellasill.com' || location.hostname === 'www.isabellasill.com' || location.hostname.endsWith('.vercel.app')) {
+            const insights = document.createElement('script');
+            insights.src = '/_vercel/speed-insights/script.js';
+            document.head.appendChild(insights);
+        }
+    </script>
 </head>
 <body>
     <!-- Navigation -->
@@ -75,12 +81,12 @@
             <h2>what i'm up to right now</h2>
             <div class="bella-roles">
                 <article>
-                    <div class="bella-photo" data-photo="figma">Figma workshop</div>
+                    <img class="bella-photo" data-photo="figma" src="/images/about/figma-workshop.jpg" alt="Students gathered around a hands-on Figma workshop table" loading="lazy">
                     <h3>Figma Campus Ambassador</h3>
                     <p>Hosting on-campus workshops to introduce CMU students to Figma and teach them how to use its design tools</p>
                 </article>
                 <article>
-                    <div class="bella-photo" data-photo="makerspace">CMU makerspace</div>
+                    <img class="bella-photo" data-photo="makerspace" src="/images/about/techspark.png" alt="A staff member wearing a green vest in the CMU makerspace" loading="lazy">
                     <h3>Makerspace Desk Attendant</h3>
                     <p>Operating and troubleshooting 3D printers and laser cutters for 100+ daily users while ensuring safety compliance</p>
                 </article>
@@ -144,12 +150,12 @@
             <div class="bella-president">
                 <div>
                     <h3>President of Delta Gamma Sorority</h3>
-                    <p>Led 94 chapter members + 8 executive officers while overseeing all internal communications &amp; philanthropic initiatives</p>
+                    <p>Led 95 chapter members + 8 executive officers while overseeing all internal communications &amp; philanthropic initiatives</p>
                 </div>
                 <svg class="bella-arrow" viewBox="0 0 100 52" aria-hidden="true">
                     <path d="M5 14 Q38 67 94 16 M74 17 Q88 17 94 16 L89 36"/>
                 </svg>
-                <div class="bella-photo" data-photo="president">Delta Gamma presidency</div>
+                <img class="bella-photo" data-photo="president" src="/images/about/delta-gamma.jpg" alt="Delta Gamma leadership team posing together" loading="lazy">
             </div>
             <h3 class="bella-transition">&amp; I'm also...</h3>
                 <div class="hobbies-photos">

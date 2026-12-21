@@ -3932,8 +3932,12 @@ body.project-pianoprose .design-pair > * { grid-column: auto; }
     padding: clamp(18px, 2.4vw, 30px);
     box-shadow: 0 3px 14px rgba(0,0,0,.04);
 }
-.bella-roles .bella-photo { aspect-ratio: 16/10; margin-bottom: 24px; }
-.bella-roles article + article .bella-photo { background: #f3efe6; }
+.bella-roles .bella-photo { aspect-ratio: 1; object-fit: cover; margin-bottom: 24px; }
+.bella-roles [data-photo="figma"] { object-position: 50% 56%; }
+.bella-roles [data-photo="makerspace"] { object-position: 70% center; }
+@media (max-width: 700px) {
+    .bella-roles .bella-photo { aspect-ratio: auto; height: auto; }
+}
 .bella-president {
     max-width: 990px;
     margin-inline: auto;
@@ -3942,7 +3946,7 @@ body.project-pianoprose .design-pair > * { grid-column: auto; }
     gap: 24px 2%;
 }
 .bella-president > div:first-child { grid-area: info; }
-.bella-president .bella-photo { grid-area: photo; }
+.bella-president .bella-photo { grid-area: photo; object-fit: cover; object-position: center 70%; }
 .bella-arrow {
     width: 100%;
     fill: none;

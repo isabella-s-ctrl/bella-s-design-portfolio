@@ -9,7 +9,7 @@
 
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌀</text></svg>">
     <link rel="stylesheet" href="../../css/style.css?v=7.4">
-    <link rel="stylesheet" href="../../css/boundary.css?v=2.4">
+    <link rel="stylesheet" href="../../css/boundary.css?v=3.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate, max-age=0">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
@@ -18,7 +18,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
 
     <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
-    <script defer src="https://cdn.vercel-insights.com/v1/speed-insights.js"></script>
+    <script>
+        if (location.hostname === 'isabellasill.com' || location.hostname === 'www.isabellasill.com' || location.hostname.endsWith('.vercel.app')) {
+            const insights = document.createElement('script');
+            insights.src = '/_vercel/speed-insights/script.js';
+            document.head.appendChild(insights);
+        }
+    </script>
 </head>
 <body class="project-boundary">
     <div class="scroll-progress"><div class="scroll-progress__bar"></div></div>
@@ -96,6 +102,6 @@
     </dialog>
 
     <script src="../../js/script.js?v=3.0"></script>
-    <script src="../../js/boundary.js?v=2.2"></script>
+    <script src="../../js/boundary.js?v=2.3"></script>
 </body>
 </html>
