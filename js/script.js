@@ -1,95 +1,11 @@
-// Verify JavaScript is connected
-console.log('Portfolio site loaded successfully!');
-console.log('Testing if JavaScript is working...');
-console.log('Canvas test starting...');
-
-// Aura Light Cursor Interaction (guard for pages without .hero)
-document.addEventListener('DOMContentLoaded', function() {
-    const hero = document.querySelector('.hero');
-    if (!hero) return;
-    const auraLights = document.querySelectorAll('.aura-light');
-    let mouseX = 0;
-    let mouseY = 0;
-    let heroRect = hero.getBoundingClientRect();
-
-    hero.addEventListener('mousemove', function(e) {
-        mouseX = e.clientX - heroRect.left;
-        mouseY = e.clientY - heroRect.top;
-        auraLights.forEach((light) => {
-            const lightRect = light.getBoundingClientRect();
-            const lightX = lightRect.left - heroRect.left + lightRect.width / 2;
-            const lightY = lightRect.top - heroRect.top + lightRect.height / 2;
-            const distance = Math.sqrt((mouseX - lightX) ** 2 + (mouseY - lightY) ** 2);
-            const pushRadius = 150;
-            if (distance < pushRadius) {
-                const pushX = (lightX - mouseX) / distance;
-                const pushY = (lightY - mouseY) / distance;
-                const pushStrength = (pushRadius - distance) / pushRadius;
-                const maxPush = 50;
-                const translateX = pushX * pushStrength * maxPush;
-                const translateY = pushY * pushStrength * maxPush;
-                light.style.transform += ` translate(${translateX}px, ${translateY}px)`;
-                light.style.boxShadow = `0 0 40px rgba(91, 155, 213, 0.6), 0 0 80px rgba(91, 155, 213, 0.3)`;
-            } else {
-                light.style.boxShadow = `0 0 30px rgba(91, 155, 213, 0.4), 0 0 60px rgba(91, 155, 213, 0.2)`;
-            }
-        });
-    });
-
-    hero.addEventListener('mouseleave', function() {
-        auraLights.forEach(light => {
-            light.style.transform = '';
-            light.style.boxShadow = `0 0 30px rgba(91, 155, 213, 0.4), 0 0 60px rgba(91, 155, 213, 0.2)`;
-        });
-    });
-
-    window.addEventListener('resize', function() {
-        heroRect = hero.getBoundingClientRect();
-    });
-});
-
-// Word switching animation (only on home page)
-const wordElement = document.getElementById('wordSwitcher');
-if (wordElement) {
-    const words = ['interfaces', 'visuals', 'events', 'brands'];
-    let currentWordIndex = 0;
-
-    function switchWord() {
-        // Slide out and fade
-        wordElement.style.transform = 'translateY(-20px)';
-        wordElement.style.opacity = '0';
-        
-        setTimeout(() => {
-            // Change word
-            currentWordIndex = (currentWordIndex + 1) % words.length;
-            wordElement.textContent = words[currentWordIndex];
-            
-            // Slide in and fade
-            wordElement.style.transform = 'translateY(20px)';
-            wordElement.style.opacity = '0';
-            
-            setTimeout(() => {
-                wordElement.style.transform = 'translateY(0)';
-                wordElement.style.opacity = '1';
-            }, 50);
-        }, 200);
-    }
-
-    // Start the word switching (faster - every 2 seconds)
-    setInterval(switchWord, 2000);
-
-    // Add smooth transition
-    wordElement.style.transition = 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)';
-}
-
 // Smooth scrolling for navigation links
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
+        const target = document.getElementById(this.hash.slice(1));
         if (target) {
+            e.preventDefault();
             target.scrollIntoView({
-                behavior: 'smooth',
+                behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
                 block: 'start'
             });
         }
@@ -117,50 +33,6 @@ window.addEventListener('scroll', () => {
         }
     });
 });
-
-// Form submission is now handled by FormSubmit - no JavaScript intervention needed
-
-// Gallery filtering (only on gallery pages)
-const filterButtons = document.querySelectorAll('.filter-btn');
-const galleryItems = document.querySelectorAll('.gallery-item');
-
-if (filterButtons.length > 0 && galleryItems.length > 0) {
-    filterButtons.forEach(button => {
-        button.addEventListener('click', () => {
-            // Remove active class from all buttons
-            filterButtons.forEach(btn => btn.classList.remove('active'));
-            // Add active class to clicked button
-            button.classList.add('active');
-            
-            const filterValue = button.getAttribute('data-filter');
-            
-            galleryItems.forEach(item => {
-                if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
-                    item.style.display = 'block';
-                    item.style.animation = 'fadeIn 0.5s ease';
-                } else {
-                    item.style.display = 'none';
-                }
-            });
-        });
-    });
-}
-
-// Add fadeIn animation
-const style = document.createElement('style');
-style.textContent = `
-    @keyframes fadeIn {
-        from { opacity: 0; transform: translateY(20px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
-    
-    @keyframes cardShuffle {
-        0% { opacity: 1; transform: translateY(0) scale(1); }
-        50% { opacity: 0; transform: translateY(-20px) scale(0.95); }
-        100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-`;
-document.head.appendChild(style);
 
 // Scroll progress bar (projects)
 (() => {
@@ -219,43 +91,21 @@ if (factsGrid) {
 
 // Initialize when page loads
 document.addEventListener('DOMContentLoaded', function() {
-    console.log('DOM loaded!');
-    
-    // Existing code...
-    // Mark page as loaded to trigger section fade-ins
-    document.documentElement.classList.add('page-loaded');
-
-    // Scroll-triggered reveal (IntersectionObserver)
-    const revealEls = document.querySelectorAll('.reveal-on-scroll');
-    if (revealEls.length > 0 && 'IntersectionObserver' in window) {
-        const io = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('revealed');
-                    io.unobserve(entry.target);
-                }
-            });
-        }, { root: null, threshold: 0.15 });
-
-        revealEls.forEach(el => io.observe(el));
+    // Launch each fact independently so stacked facts wait until they are in view.
+    const popTargets = document.querySelectorAll('.impact-section, .bella-facts dl > div');
+    if (popTargets.length && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+            for (const entry of entries) {
+                const fact = entry.target.closest('.bella-facts');
+                if (!entry.isIntersecting || (fact && entry.intersectionRatio < 0.3)) continue;
+                entry.target.classList.add('animate');
+                observer.unobserve(entry.target);
+            }
+        }, { threshold: 0.3 });
+        popTargets.forEach(target => observer.observe(target));
+        document.documentElement.classList.add('motion-ready');
     } else {
-        // Fallback: show immediately if IO not supported
-        revealEls.forEach(el => el.classList.add('revealed'));
-    }
-
-    // Floating Images Animation for Impact Section
-    const impactSection = document.querySelector('.impact-section');
-    if (impactSection && 'IntersectionObserver' in window) {
-        const impactObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('animate');
-                    impactObserver.unobserve(entry.target);
-                }
-            });
-        }, { root: null, threshold: 0.3 });
-
-        impactObserver.observe(impactSection);
+        popTargets.forEach(target => target.classList.add('animate'));
     }
 }); 
 // Lazy loading for optimized images (robust)
@@ -336,3 +186,216 @@ document.addEventListener('DOMContentLoaded', function() {
         }, 5000);
     }
 });
+
+// Animate on entry only. The resting layout is visible without JavaScript or observers.
+(() => {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const ease = getComputedStyle(document.documentElement).getPropertyValue('--motion-ease').trim();
+    const running = new Set();
+    const headings = '.section-title, .squiggly-title-wrapper, .bella-letter h1, .contact-section h2';
+    const visuals = [
+        '.project-card', '.gallery-item', '.bella-portraits figure', '.photo-with-label',
+        '.hobby-frame', '.media-block', '.reason-row', '.reason-shared', '.rel-diagram',
+        '.project-header :is(img, video, iframe)', '.project-section img:not(.floating-img)',
+        '.project-section video', '.project-section iframe', '.next-project-link'
+    ].join(',');
+    const selector = [
+        headings, visuals, '.section-intro', '.filter-btn', '.bella-letter p',
+        '.bella-about h2', '.bella-roles article', '.bella-skills li', '.bella-president',
+        '.bella-facts dl > div', '.bella-greek p', '.contact-section :is(p, .form-row, button, .icon-btn)',
+        '.project-header :is(h1, .project-subtitle, .project-meta, .back-link)',
+        '.project-section :is(h2, h3, h4, p, ul, ol:not(.journey), .image-caption)',
+        '.metric-card', '.problem-visual-card', '.constraint-card', '.next-card',
+        '.journey-step', '.study-nav', '.stage-objective', '.password-gate__button'
+    ].join(',');
+    const groupsSelector = [
+        '.projects-grid', '.gallery-grid', '.media-gallery', '.hobbies-photos',
+        '.bella-portraits', '.bella-skills', '.ba-compare', '.paper-gallery',
+        '.wizard-gallery', '.kiosk-grid', '.research-grid', '.overview-grid'
+    ].join(',');
+    const observer = 'IntersectionObserver' in window && Element.prototype.animate
+        ? new IntersectionObserver(entries => {
+            const groups = new Map();
+            for (const {target, isIntersecting} of entries) {
+                if (!isIntersecting) continue;
+                observer.unobserve(target);
+                if (reduced.matches || target.matches(':focus-within')) continue;
+                const heading = target.matches(headings);
+                const visual = target.matches(visuals);
+                const group = target.closest(groupsSelector) || target.parentElement;
+                const index = groups.get(group) || 0;
+                groups.set(group, index + 1);
+                const start = heading
+                    ? { opacity: .15, translate: '0 16px', scale: .95, rotate: '-1.5deg' }
+                    : { opacity: .2, translate: visual ? '0 22px' : '0 12px', scale: visual ? .97 : 1 };
+                // Animate back to the actual resting style, including existing hover effects.
+                const animation = target.animate([start, {}], {
+                    easing: ease || 'ease-out', duration: heading ? 720 : visual ? 610 : 480,
+                    delay: Math.min(index, 4) * (visual ? 90 : 55), fill: 'backwards'
+                });
+                running.add(animation);
+                animation.onfinish = animation.oncancel = () => running.delete(animation);
+            }
+        }, {rootMargin: '0px 0px -2% 0px'}) : null;
+
+    function videos() {
+        document.querySelectorAll('video[autoplay], video[data-motion-paused]').forEach(video => {
+            if (reduced.matches && !video.hasAttribute('data-motion-paused')) {
+                video.dataset.motionPaused = String(video.controls);
+                video.autoplay = false;
+                video.pause();
+                video.controls = true;
+            } else if (!reduced.matches && video.hasAttribute('data-motion-paused')) {
+                video.controls = video.dataset.motionPaused === 'true';
+                delete video.dataset.motionPaused;
+                video.autoplay = true;
+                video.play().catch(() => {});
+            }
+        });
+    }
+    function register(root) {
+        videos();
+        if (!observer || !root) return;
+        root.querySelectorAll(selector).forEach(el => {
+            // Reveal each card or figure as a unit, never its nested parts as well.
+            if (el.closest('dialog') || el.parentElement.closest(selector)) return;
+            observer.observe(el);
+        });
+    }
+    register(document);
+    document.addEventListener('boundary:unlocked', () => register(document.getElementById('boundary-protected-root')));
+    reduced.addEventListener('change', () => {
+        if (reduced.matches) running.forEach(animation => animation.cancel());
+        videos();
+    });
+})();
+
+// One viewport-sized trail shared by every page. Only run frames while ink remains.
+(() => {
+    const enabled = matchMedia('(any-pointer: fine) and (prefers-reduced-motion: no-preference)');
+    const canvas = document.createElement('canvas');
+    canvas.className = 'cursor-trail';
+    canvas.setAttribute('aria-hidden', 'true');
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const points = [];
+    const lifetime = 500;
+    const padding = 4;
+    const colors = [getComputedStyle(document.documentElement).getPropertyValue('--ink').trim(), '#F39C12'];
+    const cursors = colors.map(color => {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"><circle cx="6" cy="6" r="5" fill="${color}"/></svg>`;
+        return `url("data:image/svg+xml,${encodeURIComponent(svg)}") 6 6, auto`;
+    });
+    function setInk() {
+        ctx.strokeStyle = colors[colorIndex];
+        document.documentElement.style.setProperty('--dot-cursor', cursors[colorIndex]);
+    }
+    let colorIndex = 0;
+    let painted = false;
+    let target, frame, lastTime, dirty;
+    function reset() {
+        cancelAnimationFrame(frame);
+        frame = target = dirty = null;
+        painted = false;
+        points.length = 0;
+        canvas.width = canvas.height = 0;
+    }
+    function sizeCanvas() {
+        const ratio = Math.min(devicePixelRatio, 2);
+        canvas.width = Math.round(canvas.clientWidth * ratio);
+        canvas.height = Math.round(canvas.clientHeight * ratio);
+        ctx.scale(ratio, ratio);
+        setInk();
+        ctx.lineWidth = 4;
+        ctx.lineJoin = ctx.lineCap = 'round';
+    }
+    function draw(now) {
+        const dt = Math.max(1, Math.min(48, now - lastTime));
+        lastTime = now;
+        const head = points.at(-1);
+        if (target && head) {
+            const follow = 1 - Math.exp(-dt / 32);
+            const dx = target.x - head.x, dy = target.y - head.y;
+            if (Math.hypot(dx, dy) > .5) {
+                points.push({ x: head.x + dx * follow, y: head.y + dy * follow, t: now });
+            }
+        }
+
+        if (dirty) {
+            ctx.clearRect(dirty.x, dirty.y, dirty.width, dirty.height);
+            dirty = null;
+        }
+        // Slide the tail along the oldest segment, keeping one solid stroke.
+        const cutoff = now - lifetime;
+        while (points.length > 1 && points[1].t <= cutoff) points.shift();
+        if (points.length === 1 && points[0].t <= cutoff) points.length = 0;
+        if (points.length > 1) {
+            const [a, b] = points;
+            const progress = Math.max(0, cutoff - a.t) / Math.max(1, b.t - a.t);
+            ctx.beginPath();
+            ctx.moveTo(a.x + (b.x - a.x) * progress, a.y + (b.y - a.y) * progress);
+            for (let i = 1; i < points.length - 1; i++) {
+                const p = points[i], next = points[i + 1];
+                ctx.quadraticCurveTo(p.x, p.y, (p.x + next.x) / 2, (p.y + next.y) / 2);
+            }
+            const end = points.at(-1);
+            // Join the smoothed path to the actual cursor hotspot.
+            const tip = target || end;
+            ctx.quadraticCurveTo(end.x, end.y, tip.x, tip.y);
+            ctx.stroke();
+            painted = true;
+            let left = tip.x, right = tip.x, top = tip.y, bottom = tip.y;
+            for (const point of points) {
+                left = Math.min(left, point.x);
+                right = Math.max(right, point.x);
+                top = Math.min(top, point.y);
+                bottom = Math.max(bottom, point.y);
+            }
+            dirty = {
+                x: left - padding, y: top - padding,
+                width: right - left + 2 * padding, height: bottom - top + 2 * padding
+            };
+        } else if (!points.length && painted) {
+            colorIndex = (colorIndex + 1) % colors.length;
+            setInk();
+            painted = false;
+        }
+        frame = points.length ? requestAnimationFrame(draw) : null;
+    }
+    function move(event) {
+        if (event.pointerType === 'touch') return;
+        if (!canvas.width) sizeCanvas();
+        if (!target) points.length = 0;
+        target = { x: event.clientX, y: event.clientY };
+        if (!points.length) {
+            lastTime = performance.now();
+            points.push({ ...target, t: lastTime });
+        }
+        if (!frame) frame = requestAnimationFrame(draw);
+    }
+    function leave() {
+        target = null;
+    }
+    function configure() {
+        reset();
+        if (enabled.matches) {
+            setInk();
+            document.documentElement.classList.add('dot-cursor');
+            document.body.append(canvas);
+            document.addEventListener('pointermove', move, { passive: true, capture: true });
+            document.documentElement.addEventListener('pointerleave', leave);
+        } else {
+            document.removeEventListener('pointermove', move, true);
+            document.documentElement.removeEventListener('pointerleave', leave);
+            document.documentElement.classList.remove('dot-cursor');
+            document.documentElement.style.removeProperty('--dot-cursor');
+            canvas.remove();
+        }
+    }
+    enabled.addEventListener('change', configure);
+    window.addEventListener('resize', reset);
+    window.addEventListener('pagehide', reset);
+    window.addEventListener('blur', reset);
+    configure();
+})();

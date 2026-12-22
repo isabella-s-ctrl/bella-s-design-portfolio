@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HashiCorp Boundary Target Connection Redesign - Isabella Sill</title>
+    <meta name="description" content="Redesigning the target connection experience within the Boundary desktop app to improve learnability, transparency, and workflow efficiency">
+    <meta name="robots" content="index, follow">
+
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" type="image/png" sizes="96x96" href="/images/favicon-96.png">
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/images/favicon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+    <link rel="stylesheet" href="../../css/style.css?v=7.4">
+    <link rel="stylesheet" href="../../css/boundary.css?v=3.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate, max-age=0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
+    <script>
+        if (location.hostname === 'isabellasill.com' || location.hostname === 'www.isabellasill.com' || location.hostname.endsWith('.vercel.app')) {
+            const insights = document.createElement('script');
+            insights.src = '/_vercel/speed-insights/script.js';
+            document.head.appendChild(insights);
+        }
+    </script>
+</head>
+<body class="project-boundary">
+    <div class="scroll-progress"><div class="scroll-progress__bar"></div></div>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="../../index.html">isabella sill</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../../index.html" class="nav-link">projects</a></li>
+                <li><a href="../../fun-stuff/" class="nav-link">fun stuff</a></li>
+                <li><a href="../../about/" class="nav-link">about me</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="project-header">
+        <div class="container">
+            <div class="project-header-grid">
+                <div class="project-intro">
+                    <a href="../../index.html" class="back-link">⟵ back to projects</a>
+                    <h1 class="project-title">HashiCorp Boundary Target Connection Redesign</h1>
+                    <p class="project-subtitle">Redesigning the target connection experience within the Boundary desktop app to improve learnability, transparency, and workflow efficiency</p>
+                    <div class="project-meta">
+                        <span class="project-role"><strong>Role:</strong> Designer &amp; Researcher</span>
+                        <span class="project-timeline"><strong>Timeline:</strong> 12 weeks (Summer 2026)</span>
+                        <span class="project-tools"><strong>Tools:</strong> Microsoft Copilot, IBM Bob, Notion, Mural</span>
+                    </div>
+                </div>
+                <img class="boundary-preview" data-slot="intro-visual"
+                     src="/project-images/boundary/logo.jpg" width="1200" height="675"
+                     alt="HashiCorp Boundary logo">
+            </div>
+        </div>
+    </header>
+
+    <main class="project-content">
+        <div class="container">
+            <section class="password-gate" id="boundary-gate" aria-labelledby="gate-heading">
+                <div class="password-gate__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false">
+                        <rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h2 id="gate-heading" class="password-gate__title">this project is password protected</h2>
+                <form method="post" action="/api/boundary-unlock" id="boundary-unlock-form" class="password-gate__form" autocomplete="on">
+                    <label class="sr-only" for="boundary-password">Password</label>
+                    <input
+                        type="password"
+                        id="boundary-password"
+                        name="password"
+                        placeholder="Enter password"
+                        autocomplete="current-password"
+                        required
+                    >
+                    <button type="submit" class="password-gate__button">Unlock project</button>
+                    <p class="password-gate__error" id="boundary-error" hidden role="alert">Incorrect password. Please try again.</p>
+                </form>
+            </section>
+
+            <div id="boundary-protected-root" class="boundary-protected-root" hidden></div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Built by vibecoding in Cursor © Isabella Sill.</p>
+        </div>
+    </footer>
+
+    <dialog class="boundary-lightbox" id="boundary-lightbox" aria-label="Enlarged image">
+        <button type="button" class="boundary-lightbox__close" aria-label="Close enlarged image">&times;</button>
+        <img alt="" id="boundary-lightbox-image">
+    </dialog>
+
+    <script src="../../js/script.js?v=3.0"></script>
+    <script src="../../js/boundary.js?v=2.3"></script>
+</body>
+</html>
