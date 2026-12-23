@@ -4016,16 +4016,56 @@ html:not(.motion-ready) .impact-section .floating-img { opacity: 1; transform: n
     video[data-motion-paused] { pointer-events: auto !important; }
 }
 
-/* A fixed writing area keeps the portrait and link still between sentences. */
-.pen-loading .intro-title, .intro-title.pen-ready {
-    width: 100%;
-    min-width: 0;
-    grid-column: 1 / -1;
-    max-width: none;
-    aspect-ratio: 3860 / 650;
+/* Keep the greeting and sticker together above a fixed-width sentence. */
+.pen-loading .intro, .intro:has(.pen-ready) {
+    width: 92%;
+    grid-template-columns: 1fr min(41%, 56svh, 80svh - 125px);
+    grid-template-rows: 1fr auto auto 1fr auto;
+    gap: 0;
+    padding-block: 0 2svh;
 }
-.pen-loading .intro-title > span, .intro-title.pen-ready > span { display: none; }
-.intro-writing { display: block; width: 100%; height: auto; }
+.pen-loading .intro-title, .intro-title.pen-ready { display: contents; }
+.pen-loading .intro-title > span:not(.intro-sentence),
+.intro-title.pen-ready > span:not(.intro-sentence) { display: none; }
+.intro-writing { display: block; width: 100%; height: auto; min-width: 0; flex: var(--ink-width) 1 0%; }
+.intro-writing.greeting { grid-area: 2 / 1; align-self: center; }
+.intro-title > .intro-sentence {
+    grid-area: 3 / 1 / auto / -1;
+    display: flex;
+    gap: .8%;
+    margin-top: clamp(24px, 6svh, 7vw);
+    align-items: center;
+}
+.intro:has(.pen-ready) .intro-portrait {
+    grid-area: 2 / 2;
+    place-self: center;
+    width: 68%;
+    margin: 15% 6% 13% 0;
+}
+.intro:has(.pen-ready) .intro-link { grid-area: 5 / 1 / auto / -1; justify-self: center; }
+@media (max-width: 760px) and (orientation: portrait), (max-aspect-ratio: 4/5) {
+    .intro:has(.pen-ready) {
+        grid-template-columns: 100%;
+        grid-template-rows: 1fr auto auto auto 1fr auto;
+    }
+    .intro:has(.pen-ready) .intro-portrait {
+        grid-area: 3 / 1;
+        width: min(55vw, 28svh);
+        margin: 9svh 0 6svh;
+    }
+    .intro-title > .intro-sentence {
+        grid-row: 4;
+        margin: 0;
+        flex-direction: column;
+        gap: 1svh;
+    }
+    .intro-sentence .intro-writing { flex: none; }
+    .intro-sentence .intro-writing path { stroke-width: .48vw; }
+    .intro-title .intro-writing.greeting path { stroke-width: .85vw; }
+    .intro-sentence .intro-writing:first-child { width: 69%; }
+    .intro:has(.pen-ready) .intro-link { grid-row: 6; }
+}
+.intro-writing.greeting path { stroke-width: .58vw; }
 .intro-writing .blue-ink { color: var(--ink); }
 .intro-writing path {
     fill: none;

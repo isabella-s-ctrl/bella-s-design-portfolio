@@ -21,9 +21,12 @@
         for (const [name, value] of Object.entries(attrs)) el.setAttribute(name, value);
         return el;
     }
-    const sheet = svg('svg', {
-        viewBox: '0 0 3970 669', class: 'intro-writing', 'aria-hidden': true
-    });
+    const sheet = svg('svg', {class: 'intro-writing greeting', 'aria-hidden': true});
+    const sentence = document.createElement('span');
+    sentence.className = 'intro-sentence';
+    const prefix = svg('svg', {class: 'intro-writing', 'aria-hidden': true});
+    const rotation = svg('svg', {class: 'intro-writing', 'aria-hidden': true});
+    sentence.append(prefix, rotation);
 
     // Round the sampled pen trajectory without moving the stroke endpoints.
     function penPath(points) {
@@ -36,17 +39,15 @@
         return d + 'L' + p.at(-2) + ' ' + p.at(-1);
     }
 
-    function line(id, x, baseline, scale = 1) {
+    function line(id, canvas, targetMs) {
         const {left} = heroInk[id];
         const group = svg('g', {
-            transform: `translate(${x} ${baseline}) scale(${scale}) translate(${-left} -200)`,
+            transform: `translate(${-left} 0)`,
             class: id > 1 ? 'blue-ink' : ''
         });
-        sheet.append(group);
+        canvas.append(group);
         const strokes = [];
         const letters = [];
-        // Leave the opening arc on its own timeline.
-        const pace = id === 0 ? 1 : id === 1 ? .5 : .68;
         let gap = id === 1 ? 160 : 0;
         // Move each word as a unit to preserve the pen paths and letter spacing.
         let offset = 0;
@@ -72,20 +73,24 @@
                 const length = path.getTotalLength();
                 const rhythm = 1 + .12 * Math.sin(strokes.length * 2.3 + id);
                 const duration = 34 + length * .39 * rhythm;
-                strokes.push({path, duration: duration * pace, gap: gap * pace});
+                strokes.push({path, duration, gap});
                 gap = 24;
             }
             gap = 31;
         }
-        return {strokes, letters, group, nextX: x + offset * scale};
+        if (targetMs) {
+            const total = strokes.reduce((sum, s) => sum + s.duration + s.gap, 0);
+            for (const stroke of strokes) {
+                stroke.duration *= targetMs / total;
+                stroke.gap *= targetMs / total;
+            }
+        }
+        return {strokes, letters, group};
     }
     const wordGap = 64;
-    const sentenceBaseline = 555;
-    const greeting = line(0, 16, 205, 1.24);
-    // Fit the ampersand and longest phrase on the same baseline.
-    const sentenceScale = .96;
-    const intro = line(1, 16, sentenceBaseline, sentenceScale);
-    const phrases = [2, 3, 6, 5, 4].map(id => line(id, intro.nextX, sentenceBaseline, sentenceScale).strokes);
+    const greeting = line(0, sheet);
+    const intro = line(1, prefix, 850);
+    const phrases = [2, 3, 6, 5, 4].map(id => line(id, rotation, 650).strokes);
     const permanent = intro.strokes;
 
     let index = 0, active = permanent, cursor = 0, elapsed = 0;
@@ -110,18 +115,18 @@
         timer = setTimeout(nextPhrase, ms);
     }
     function write(now) {
-        elapsed += last === undefined ? 0 : Math.min(48, now - last);
+        elapsed += last === undefined ? 0 : now - last;
         last = now;
-        const stroke = active[cursor];
-        if (elapsed >= stroke.gap) {
+        // Consume all strokes due this frame, including short dots and crossbars.
+        while (elapsed >= active[cursor].gap) {
+            const stroke = active[cursor];
             const progress = Math.min(1, (elapsed - stroke.gap) / stroke.duration);
             paint(stroke, progress - .055 * Math.sin(2 * Math.PI * progress));
-            if (progress === 1) {
-                elapsed -= stroke.duration + stroke.gap;
-                if (++cursor === active.length) {
-                    hold(active === permanent ? 75 : 2500);
-                    return;
-                }
+            if (progress < 1) break;
+            elapsed -= stroke.duration + stroke.gap;
+            if (++cursor === active.length) {
+                hold(active === permanent ? 75 : 2500);
+                return;
             }
         }
         frame = requestAnimationFrame(write);
@@ -152,7 +157,17 @@
         sync();
     }
     title.setAttribute('aria-label', title.textContent.trim().replace(/\s+/g, ' '));
-    title.append(sheet);
+    title.append(sheet, sentence);
+    // Measure all phrases together so the baseline and reserved width never change.
+    const g = sheet.getBBox();
+    sheet.setAttribute('viewBox', `-12 ${g.y - 12} ${g.width + 24} ${g.height + 24}`);
+    const a = prefix.getBBox(), b = rotation.getBBox();
+    const y = Math.min(a.y, b.y) - 16;
+    const height = Math.max(a.y + a.height, b.y + b.height) - y + 16;
+    for (const [canvas, width] of [[prefix, a.width], [rotation, b.width]]) {
+        canvas.setAttribute('viewBox', `-16 ${y} ${width + 32} ${height}`);
+        canvas.style.setProperty('--ink-width', width + 32);
+    }
     title.classList.add('pen-ready');
     // Work in viewport pixels until the last frame, then restore the original SVG
     // transforms. Each letter rotates as one rigid unit around its baseline.
@@ -186,8 +201,8 @@
             const dy = (cy - box.top - box.height / 2) * (1 - t);
             portrait.style.transform = `translate(${dx}px,${dy}px) scale(${mix(size / box.width, 1, t)})`;
             const zoom = mix(radius * span / bounds.width / unit, resting.a, t);
-            const centerX = mix((cx - area.left) / unit, resting.a * middle + resting.e, t);
-            const baseline = mix((arcY - radius - area.top) / unit, resting.d * 200 + resting.f, t);
+            const centerX = mix((cx - area.left) / unit + sheet.viewBox.baseVal.x, resting.a * middle + resting.e, t);
+            const baseline = mix((arcY - radius - area.top) / unit + sheet.viewBox.baseVal.y, resting.d * 200 + resting.f, t);
             for (const {glyph, x, angle} of letters) {
                 const a = angle * (1 - t);
                 const distance = (x - middle) * zoom;
